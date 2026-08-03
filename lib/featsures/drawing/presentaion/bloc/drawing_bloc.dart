@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '/featsures/drawing/models/stroke.dart';
 import '/featsures/drawing/presentaion/bloc/drawing_event.dart';
 import '/featsures/drawing/presentaion/bloc/drawing_state.dart';
+import 'package:rxdart/rxdart.dart';
 
 class DrawingBloc extends Bloc<DrawingEvent, DrawingState> {
   DrawingBloc() : super(const DrawingState()) {
@@ -46,7 +47,7 @@ class DrawingBloc extends Bloc<DrawingEvent, DrawingState> {
           strokes: strokes,
         ),
       );
-    });
+    }, transformer: (events, mapper)=> events.throttleTime(const Duration(milliseconds: 16)).asyncExpand(mapper));
 
     on<StopDrawing>((event, emit) {
 
